@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Baby Names Chooser",
+    "slug": "baby-names-chooser",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.babynames.chooser",
+      "newArchEnabled": true
+    },
+    "android": {
+      "package": "com.babynames.chooser",
+      "newArchEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#BE123C"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "scheme": "babynames",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
+
