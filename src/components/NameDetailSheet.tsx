@@ -1,9 +1,8 @@
 import React, { forwardRef, useMemo, useCallback } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, Share } from 'react-native';
 import BottomSheet, { BottomSheetBackdrop, BottomSheetView } from '@gorhom/bottom-sheet';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import * as Sharing from 'expo-sharing';
 import { useTheme } from '../theme/ThemeProvider';
 import { NameRow } from '../data/nameModel';
 
@@ -38,19 +37,31 @@ export const NameDetailSheet = forwardRef<BottomSheet, NameDetailSheetProps>(
     const shareNameCard = async () => {
       if (!name) return;
 
-      const urduLine = name.urdu ? `${name.urdu}\n` : '';
-      const text = `${name.english}\n${name.arabic}\n${urduLine}\nMeaning: ${name.meaning}`;
-      const isAvailable = await Sharing.isAvailableAsync();
+      try {
+        // Format the name card nicely
+        const arabicLine = `🇸🇦 ${name.arabic}`;
+        const urduLine = name.urdu ? `🇵🇰 ${name.urdu}\n` : '';
+        
+        const message = `📛 ${name.english}\n${arabicLine}\n${urduLine}\n📖 Meaning:\n${name.meaning}\n\n✨ Shared from Baby Names Chooser`;
 
-      if (isAvailable) {
-        try {
-          // For sharing text, we'll use the share action through a workaround
-          Alert.alert('Share', 'Share functionality requires native share sheet integration');
-        } catch (error) {
-          Alert.alert('Error', 'Failed to share');
+        const result = await Share.share({
+          message: message,
+          title: name.english,
+        });
+
+        if (result.action === Share.sharedAction) {
+          // Successfully shared
+          if (result.activityType) {
+            // Shared with specific app (iOS)
+            console.log('Shared with:', result.activityType);
+          }
+        } else if (result.action === Share.dismissedAction) {
+          // User dismissed the share dialog
+          console.log('Share dismissed');
         }
-      } else {
-        await copyToClipboard(text, 'Name card');
+      } catch (error) {
+        Alert.alert('Error', 'Failed to share name card');
+        console.error('Share error:', error);
       }
     };
 
